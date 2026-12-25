@@ -1,0 +1,745 @@
+/* ============================================================
+   鎏金星穹 · 守灯添油
+   每夜一件很小的亲手仪式；完成，为灯楼添一滴灯油。
+   ============================================================ */
+
+.rite-section-head p { max-width: 45em; }
+.rite-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
+  align-items: center;
+  gap: clamp(22px, 3.2vw, 46px);
+  margin-top: 20px;
+  padding: clamp(23px, 3vw, 40px);
+  border: 1px solid color-mix(in srgb, var(--na) 21%, rgba(255, 255, 255, .075));
+  border-radius: 28px;
+  background:
+    linear-gradient(150deg, color-mix(in srgb, var(--nb) 15%, #15111f) 0%, rgba(12, 10, 20, .76) 56%, rgba(8, 7, 14, .9) 100%);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .055);
+  transition: border-color .6s var(--ease), box-shadow .6s var(--ease);
+}
+.rite-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 86% 22%, color-mix(in srgb, var(--na) 13%, transparent), transparent 54%),
+    radial-gradient(ellipse at 4% 100%, color-mix(in srgb, var(--nb) 12%, transparent), transparent 50%);
+  pointer-events: none;
+}
+.rite-card::after {
+  content: "";
+  position: absolute;
+  right: 30px;
+  top: 26px;
+  width: 64px;
+  height: 64px;
+  border: 1px solid color-mix(in srgb, var(--na) 18%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 9px color-mix(in srgb, var(--na) 3%, transparent), inset 0 0 22px color-mix(in srgb, var(--na) 8%, transparent);
+  pointer-events: none;
+}
+.rite-card.is-done {
+  border-color: color-mix(in srgb, var(--na) 34%, rgba(255, 255, 255, .08));
+  box-shadow: 0 34px 100px rgba(0, 0, 0, .42), 0 0 80px color-mix(in srgb, var(--na) 7%, transparent), inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+.rite-copy { position: relative; z-index: 2; min-width: 0; display: flex; flex-direction: column; align-items: stretch; }
+.rite-eyebrow-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px 10px; margin-bottom: 9px; }
+.rite-eyebrow-row .eyebrow { color: var(--na); font-size: .59rem; letter-spacing: .15em; }
+.rite-oil-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--na) 32%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--na) 6%, transparent);
+  color: var(--gold-soft);
+  font-size: .61rem;
+  letter-spacing: .07em;
+  white-space: nowrap;
+}
+.rite-oil-tag::before { content: "✦"; color: var(--na); font-size: .65rem; }
+.rite-card.is-done .rite-oil-tag { background: color-mix(in srgb, var(--na) 12%, transparent); border-color: color-mix(in srgb, var(--na) 46%, transparent); color: #fff0d8; }
+.rite-title {
+  margin: 0 0 9px;
+  color: #fff4e0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.6vw, 2.95rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: .11em;
+  text-shadow: 0 0 36px color-mix(in srgb, var(--na) 28%, transparent);
+}
+.rite-lead {
+  margin: 0 0 15px;
+  color: #ddd3c5;
+  font-family: var(--kai);
+  font-size: 1.03rem;
+  line-height: 1.95;
+  letter-spacing: .025em;
+}
+.rite-steps { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.rite-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  color: var(--muted);
+  font-size: .79rem;
+  line-height: 1.75;
+  letter-spacing: .025em;
+  transition: color .35s var(--ease), transform .35s var(--ease);
+}
+.rite-steps li p { margin: 0; }
+.rite-steps li > span {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 50%;
+  color: var(--dim);
+  font-family: var(--serif);
+  font-size: .63rem;
+  line-height: 1;
+  transition: border-color .35s, background .35s, color .35s, box-shadow .35s;
+}
+.rite-steps li.is-current { color: #fff4e4; transform: translateX(2px); }
+.rite-steps li.is-current > span { border-color: var(--na); color: #fff8ec; background: color-mix(in srgb, var(--na) 12%, transparent); box-shadow: 0 0 16px color-mix(in srgb, var(--na) 28%, transparent); }
+.rite-steps li.is-done { color: var(--ink-soft); }
+.rite-steps li.is-done > span { border-color: color-mix(in srgb, var(--na) 42%, transparent); background: color-mix(in srgb, var(--na) 14%, transparent); color: var(--gold-soft); }
+.rite-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255, 255, 255, .07);
+}
+.rite-status {
+  min-width: 0;
+  color: var(--ink-soft);
+  font-family: var(--kai);
+  font-size: .95rem;
+  line-height: 1.65;
+  letter-spacing: .03em;
+}
+.rite-status.is-pulse { animation: riteStatusIn .5s var(--ease) both; }
+@keyframes riteStatusIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.rite-count { flex: none; color: var(--gold-soft); font-family: Georgia, "Times New Roman", serif; font-size: .67rem; letter-spacing: .06em; white-space: nowrap; }
+.rite-meter { height: 2px; margin-top: 9px; border-radius: 2px; overflow: hidden; background: rgba(255, 255, 255, .08); }
+.rite-meter i { display: block; width: 0; height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--na), var(--gold-soft)); box-shadow: 0 0 12px var(--na); transition: width .25s ease; }
+.rite-card.is-done .rite-meter i { box-shadow: 0 0 16px var(--na), 0 0 30px color-mix(in srgb, var(--na) 54%, transparent); }
+
+/* 礼成小笺：完成后的回声 */
+.rite-outcome {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 13px;
+  align-items: start;
+  margin-top: 15px;
+  padding: 14px 15px 13px;
+  border: 1px solid color-mix(in srgb, var(--na) 36%, transparent);
+  border-radius: 17px;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--na) 9%, rgba(255, 255, 255, .028)), rgba(9, 8, 17, .44));
+  animation: riteOutcomeIn .6s var(--ease) both;
+}
+.rite-outcome[hidden] { display: none !important; }
+@keyframes riteOutcomeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rite-outcome-mark {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--na) 62%, transparent);
+  border-radius: 50%;
+  color: var(--gold-bright);
+  font-size: .76rem;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--na) 34%, transparent), inset 0 0 12px color-mix(in srgb, var(--na) 12%, transparent);
+  animation: riteMarkGlow 2.8s ease-in-out infinite;
+}
+@keyframes riteMarkGlow { 0%, 100% { box-shadow: 0 0 16px color-mix(in srgb, var(--na) 22%, transparent); } 50% { box-shadow: 0 0 30px color-mix(in srgb, var(--na) 52%, transparent); } }
+.rite-outcome-copy { min-width: 0; }
+.rite-outcome-copy h3 { margin: 2px 0 4px; color: #fff2dc; font-family: var(--serif); font-size: 1.1rem; font-weight: 500; line-height: 1.5; letter-spacing: .07em; }
+.rite-outcome-copy p { margin: 0; color: var(--ink-soft); font-family: var(--kai); font-size: .93rem; line-height: 1.86; letter-spacing: .02em; }
+.rite-outcome-actions { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 5px 9px; padding-top: 2px; }
+.rite-oil-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 2px;
+  padding: 5px 11px;
+  border: 1px solid rgba(231, 198, 128, .34);
+  border-radius: 999px;
+  background: rgba(231, 198, 128, .075);
+  color: var(--gold-soft);
+  font-size: .66rem;
+  line-height: 1.5;
+  letter-spacing: .045em;
+}
+.rite-oil-badge::before { content: "✦"; color: var(--gold-bright); }
+.rite-outcome-actions .btn { padding: .46em 1em; font-size: .73rem; }
+.rite-outcome-actions .btn--text { text-underline-offset: 4px; }
+
+/* 灯下乐器容器 */
+.rite-instrument {
+  position: relative;
+  z-index: 1;
+  align-self: stretch;
+  min-height: 430px;
+  border: 1px solid rgba(255, 255, 255, .06);
+  border-radius: 23px;
+  background:
+    radial-gradient(ellipse at 50% 46%, color-mix(in srgb, var(--nb) 14%, #13101e) 0%, #0b0913 68%, #08070e 100%);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, .5), 0 16px 46px rgba(0, 0, 0, .24);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rite-instrument::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 14% 20%, rgba(255, 248, 230, .4) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 82% 16%, rgba(255, 248, 230, .32) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 72% 78%, rgba(255, 248, 230, .28) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 24% 82%, rgba(255, 248, 230, .3) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 94% 46%, rgba(255, 248, 230, .22) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 8% 52%, rgba(255, 248, 230, .22) 0 1px, transparent 1.6px);
+  opacity: .75;
+  pointer-events: none;
+}
+.rite-instrument::after {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  z-index: 3;
+  border: 1px solid rgba(255, 255, 255, .04);
+  border-radius: 15px;
+  pointer-events: none;
+}
+.rite-instrument.is-wipe { padding: 0; background: #0a0812; }
+.rite-instrument-hint {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 15px;
+  z-index: 6;
+  text-align: center;
+  color: var(--dim);
+  font-size: .63rem;
+  line-height: 1.5;
+  letter-spacing: .12em;
+  pointer-events: none;
+}
+
+/* ---------- 拢光 / 安放 ---------- */
+.rite-collect { position: absolute; inset: 0; }
+.rite-collect-aura {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 68%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--na) 26%, transparent) 0%, transparent 66%);
+  filter: blur(8px);
+  opacity: calc(.3 + var(--rite-lit, 0) * .7);
+  transition: opacity .5s var(--ease);
+  pointer-events: none;
+}
+.rite-collect-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 66%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px dashed color-mix(in srgb, var(--na) 22%, transparent);
+  border-radius: 50%;
+  opacity: .7;
+  pointer-events: none;
+}
+.rite-central {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 164px;
+  height: 164px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--na) 44%, transparent);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 30%, color-mix(in srgb, var(--na) 30%, #2e2640) 0%, #181322 52%, #0b0913 100%);
+  box-shadow:
+    0 0 0 10px color-mix(in srgb, var(--na) 4%, transparent),
+    0 0 64px color-mix(in srgb, var(--na) 24%, transparent),
+    inset 0 -13px 30px rgba(0, 0, 0, .55),
+    inset 0 10px 22px color-mix(in srgb, var(--na) 10%, transparent);
+  transition: box-shadow .7s var(--ease), border-color .7s var(--ease), transform .7s var(--ease);
+}
+.rite-collect.is-done .rite-central, .rite-card.is-done .rite-central {
+  transform: translate(-50%, -50%) scale(1.045);
+  border-color: color-mix(in srgb, var(--na) 72%, #fff);
+  box-shadow:
+    0 0 0 12px color-mix(in srgb, var(--na) 5%, transparent),
+    0 0 92px color-mix(in srgb, var(--na) 46%, transparent),
+    inset 0 -13px 30px rgba(0, 0, 0, .5),
+    inset 0 10px 24px color-mix(in srgb, var(--na) 18%, transparent);
+}
+.rite-central-glyph {
+  position: relative;
+  z-index: 4;
+  color: color-mix(in srgb, var(--na) 58%, #fff);
+  font-family: var(--kai);
+  font-size: 3.5rem;
+  line-height: 1;
+  opacity: calc(.5 + var(--rite-lit, 0) * .5);
+  text-shadow: 0 0 26px color-mix(in srgb, var(--na) 58%, transparent), 0 2px 5px rgba(20, 12, 10, .55), 0 0 5px rgba(255, 255, 255, .34);
+  transition: opacity .6s var(--ease), text-shadow .6s;
+}
+.rite-flame {
+  position: absolute;
+  left: 50%;
+  bottom: 13px;
+  z-index: 2;
+  width: 42px;
+  height: 56px;
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) scale(calc(.55 + var(--rite-lit, 0) * .55));
+  border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 76%, #fff8e8 0%, color-mix(in srgb, var(--na) 62%, #ffe3ae) 28%, color-mix(in srgb, var(--na) 26%, transparent) 64%, transparent 78%);
+  filter: blur(1.4px);
+  opacity: calc(.16 + var(--rite-lit, 0) * .82);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: riteFlame 3.4s ease-in-out infinite;
+  transition: opacity .6s var(--ease);
+}
+@keyframes riteFlame {
+  0%, 100% { transform: translateX(-50%) scale(calc(.55 + var(--rite-lit, 0) * .55)) skewX(0deg); }
+  50% { transform: translateX(-50%) scale(calc(.6 + var(--rite-lit, 0) * .55)) skewX(2.5deg); }
+}
+.rite-motes { position: absolute; inset: 0; }
+.rite-mote {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--na) 48%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #fffaf0 0%, color-mix(in srgb, var(--na) 70%, #ffe1ae) 35%, color-mix(in srgb, var(--na) 22%, #1a1526) 76%);
+  color: #fff9ec;
+  font-size: .72rem;
+  line-height: 1;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--na) 50%, transparent), 0 0 0 4px color-mix(in srgb, var(--na) 5%, transparent);
+  animation: moteFloat 3.6s ease-in-out infinite;
+  animation-delay: var(--mote-delay, 0s);
+  transition: transform .32s var(--ease), opacity .4s ease, box-shadow .32s;
+  -webkit-tap-highlight-color: transparent;
+}
+.rite-mote span { position: relative; z-index: 1; text-shadow: 0 0 8px #fff, 0 0 16px var(--na); pointer-events: none; }
+.rite-mote:hover, .rite-mote:focus-visible { transform: translate(-50%, -50%) scale(1.14); box-shadow: 0 0 34px color-mix(in srgb, var(--na) 68%, transparent), 0 0 0 5px color-mix(in srgb, var(--na) 9%, transparent); outline: none; }
+.rite-mote:active { transform: translate(-50%, -50%) scale(.94); }
+.rite-mote.is-gathered { animation: none; transform: translate(-50%, -50%) scale(.12); opacity: 0; pointer-events: none; box-shadow: none; }
+@keyframes moteFloat {
+  0%, 100% { transform: translate(-50%, -50%) translateY(-5px); }
+  50% { transform: translate(-50%, -50%) translateY(6px); }
+}
+.rite-card.is-done .rite-mote:not(.is-gathered) { opacity: 0; pointer-events: none; }
+.rite-card.is-done .rite-flame { animation-duration: 2.4s; }
+
+/* ---------- 按住：注水 / 焙珀 / 开落 ---------- */
+.rite-hold {
+  position: relative;
+  width: min(302px, 72%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  outline: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.rite-hold-halo {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--na) 25%, transparent) 0%, transparent 68%);
+  filter: blur(10px);
+  opacity: calc(.32 + var(--rite-pf, 0) * .68);
+  transition: opacity .25s ease;
+  pointer-events: none;
+}
+.rite-hold-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--na) var(--rite-p, 0%), rgba(255, 255, 255, .08) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--na) 58%, transparent));
+  pointer-events: none;
+}
+.rite-hold-core {
+  position: relative;
+  width: 80%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 30%, color-mix(in srgb, var(--na) 16%, #2c2540) 0%, #15111f 55%, #0a0812 100%);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, .62), 0 0 42px color-mix(in srgb, var(--na) 14%, transparent);
+  transition: transform .35s var(--ease), border-color .4s, box-shadow .4s;
+  pointer-events: none;
+}
+.rite-hold-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--rite-p, 0%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--na) 54%, #ffe7bd) 0%, color-mix(in srgb, var(--na) 28%, transparent) 100%);
+  opacity: .58;
+  transition: height .1s linear;
+}
+.rite-hold-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 28%, rgba(255, 255, 255, .2) 0%, transparent 36%);
+  opacity: .7;
+}
+.rite-hold-glyph {
+  position: relative;
+  z-index: 2;
+  color: #fff2dd;
+  font-family: var(--kai);
+  font-size: clamp(3rem, 7.4vw, 4.4rem);
+  line-height: 1;
+  text-shadow: 0 0 30px color-mix(in srgb, var(--na) 64%, transparent), 0 0 8px rgba(255, 255, 255, .32);
+}
+.rite-hold.is-holding .rite-hold-core, .rite-hold:focus-visible .rite-hold-core {
+  transform: scale(1.025);
+  border-color: color-mix(in srgb, var(--na) 66%, #fff);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, .56), 0 0 58px color-mix(in srgb, var(--na) 34%, transparent);
+}
+.rite-hold.is-armed .rite-hold-core, .rite-card.is-done .rite-hold-core {
+  border-color: color-mix(in srgb, var(--na) 80%, #fff);
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--na) 6%, transparent), 0 0 76px color-mix(in srgb, var(--na) 46%, transparent), inset 0 0 40px rgba(0, 0, 0, .42);
+}
+.rite-hold.is-armed .rite-hold-core { animation: holdPulse 1.5s ease-in-out infinite; }
+.rite-hold.is-armed .rite-hold-ring { animation: holdRingPulse 1.5s ease-in-out infinite; }
+@keyframes holdPulse { 0%, 100% { transform: scale(1.025); } 50% { transform: scale(1.065); } }
+@keyframes holdRingPulse { 0%, 100% { opacity: .86; } 50% { opacity: 1; filter: drop-shadow(0 0 12px color-mix(in srgb, var(--na) 74%, transparent)); } }
+.rite-hold.is-armed .rite-hold-glyph { animation: holdGlyph 1.5s ease-in-out infinite; }
+@keyframes holdGlyph { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+/* 开落：松开后，花瓣散开 */
+.rite-hold.is-falling .rite-hold-core { animation: petalRelease 1s var(--ease) both; }
+.rite-hold.is-falling .rite-hold-glyph { animation: petalGlyph 1s var(--ease) both; }
+.rite-hold.is-falling .rite-hold-ring { animation: petalRing 1s var(--ease) both; }
+.rite-hold.is-falling .rite-hold-halo { opacity: 0; transition: opacity .8s ease; }
+@keyframes petalRelease { 0% { transform: scale(1.04); } 45% { transform: scale(1.1); } 100% { transform: scale(.86); opacity: .38; filter: saturate(.6); } }
+@keyframes petalGlyph { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(28px) rotate(12deg); opacity: 0; } }
+@keyframes petalRing { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.34); opacity: 0; } }
+
+/* ---------- 拭镜 ---------- */
+.rite-wipe { position: absolute; inset: 0; }
+.rite-wipe-pad {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  outline: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.rite-wipe-pad canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.rite-wipe-mist { transition: opacity .9s var(--ease); }
+.rite-wipe-pad.is-done .rite-wipe-mist { opacity: 0; }
+.rite-wipe-pad:focus-visible { box-shadow: inset 0 0 0 2px var(--gold-soft); border-radius: 22px; }
+
+/* ---------- 过桥 / 牵线 ---------- */
+.rite-trace { position: absolute; inset: 0; }
+.rite-trace-caption {
+  position: absolute;
+  left: 22px;
+  top: 19px;
+  z-index: 2;
+  color: var(--dim);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: .6rem;
+  letter-spacing: .15em;
+  pointer-events: none;
+}
+.rite-trace-svg { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.rite-trace-line { fill: none; stroke: rgba(255, 255, 255, .13); stroke-width: 1.1; stroke-dasharray: 2 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.rite-trace-glow {
+  fill: none;
+  stroke: var(--na);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 5px var(--na)) drop-shadow(0 0 12px color-mix(in srgb, var(--na) 55%, transparent));
+  transition: stroke-dashoffset .55s var(--ease);
+}
+.rite-trace-node {
+  position: absolute;
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--na) 34%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 34%, rgba(255, 255, 255, .09), rgba(11, 9, 18, .92) 62%);
+  color: var(--dim);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: .65rem;
+  line-height: 1;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: transform .3s var(--ease), border-color .35s, box-shadow .4s, background .4s, color .35s;
+  -webkit-tap-highlight-color: transparent;
+}
+.rite-trace-node span { position: relative; z-index: 1; pointer-events: none; }
+.rite-trace-node:hover { transform: translate(-50%, -50%) scale(1.1); border-color: color-mix(in srgb, var(--na) 66%, transparent); color: #fff3de; }
+.rite-trace-node:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 3px; }
+.rite-trace-node.is-current {
+  border-color: color-mix(in srgb, var(--na) 72%, #fff);
+  color: #fff7e9;
+  animation: traceCurrent 2.5s ease-in-out infinite;
+}
+@keyframes traceCurrent {
+  0%, 100% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--na) 5%, transparent), 0 0 18px color-mix(in srgb, var(--na) 26%, transparent); }
+  50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--na) 3%, transparent), 0 0 30px color-mix(in srgb, var(--na) 50%, transparent); }
+}
+.rite-trace-node.is-lit {
+  border-color: color-mix(in srgb, var(--na) 84%, #fff);
+  background: radial-gradient(circle at 38% 32%, #fff9ec 0%, color-mix(in srgb, var(--na) 56%, #f7dfb2) 38%, color-mix(in srgb, var(--na) 22%, #1a1428) 100%);
+  color: #fff8eb;
+  box-shadow: 0 0 26px color-mix(in srgb, var(--na) 60%, transparent), 0 0 0 5px color-mix(in srgb, var(--na) 7%, transparent);
+  animation: none;
+}
+.rite-card.is-done .rite-trace-node { border-color: color-mix(in srgb, var(--na) 68%, #fff); }
+
+/* ---------- 三息 ---------- */
+.rite-breathe { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.rite-breathe-rings { position: absolute; left: 50%; top: 50%; width: 324px; height: 324px; transform: translate(-50%, -50%); pointer-events: none; }
+.rite-breathe-rings i {
+  position: absolute;
+  inset: calc(var(--ri, 0) * 8%);
+  border: 1px solid color-mix(in srgb, var(--na) 34%, transparent);
+  border-radius: 50%;
+  opacity: calc(.14 + var(--breath, 0) * .34);
+  transform: scale(calc(.72 + var(--breath, 0) * .3));
+  transition: opacity .45s ease;
+}
+.rite-breathe-rings i:nth-child(2) { --ri: 1; transition-delay: .05s; }
+.rite-breathe-rings i:nth-child(3) { --ri: 2; transition-delay: .1s; }
+.rite-breathe-rings i:nth-child(4) { --ri: 3; transition-delay: .15s; }
+.rite-breath-orb {
+  position: relative;
+  z-index: 2;
+  width: 214px;
+  height: 214px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid color-mix(in srgb, var(--na) 48%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 32%, color-mix(in srgb, var(--na) 30%, #2e2640) 0%, #181322 54%, #0a0812 100%);
+  box-shadow:
+    0 0 0 14px color-mix(in srgb, var(--na) 4%, transparent),
+    0 0 80px color-mix(in srgb, var(--na) 26%, transparent),
+    inset 0 0 42px rgba(0, 0, 0, .55);
+  cursor: pointer;
+  outline: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transform: scale(calc(.93 + var(--breath, 0) * .09));
+  transition: border-color .4s, box-shadow .4s;
+}
+.rite-breath-orb:hover, .rite-breath-orb:focus-visible { border-color: color-mix(in srgb, var(--na) 74%, #fff); }
+.rite-breath-orb:focus-visible { box-shadow: 0 0 0 3px #151020, 0 0 0 5px var(--gold-soft), 0 0 70px color-mix(in srgb, var(--na) 34%, transparent), inset 0 0 42px rgba(0, 0, 0, .5); }
+.rite-breath-orb.is-holding {
+  border-color: color-mix(in srgb, var(--na) 88%, #fff);
+  box-shadow: 0 0 0 18px color-mix(in srgb, var(--na) 5%, transparent), 0 0 108px color-mix(in srgb, var(--na) 48%, transparent), inset 0 0 42px rgba(0, 0, 0, .46);
+}
+.rite-breath-orb.is-exhaling { border-color: color-mix(in srgb, var(--na) 56%, transparent); box-shadow: 0 0 0 9px color-mix(in srgb, var(--na) 4%, transparent), 0 0 64px color-mix(in srgb, var(--na) 30%, transparent), inset 0 0 42px rgba(0, 0, 0, .52); }
+.rite-breath-word { color: #fff3de; font-family: var(--kai); font-size: clamp(3.1rem, 7.5vw, 4.6rem); line-height: 1; text-shadow: 0 0 32px color-mix(in srgb, var(--na) 62%, transparent), 0 0 8px rgba(255, 255, 255, .28); }
+.rite-breath-sub { color: var(--gold-soft); font-size: .63rem; letter-spacing: .16em; text-indent: .16em; }
+.rite-breath-cycles { position: absolute; left: 50%; bottom: 46px; z-index: 5; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; }
+.rite-breath-cycles i { width: 6px; height: 6px; border: 1px solid color-mix(in srgb, var(--na) 46%, transparent); border-radius: 50%; background: transparent; transition: background .35s, box-shadow .35s, transform .35s; }
+.rite-breath-cycles i.is-lit { background: var(--na); border-color: var(--na); box-shadow: 0 0 12px var(--na); transform: scale(1.08); }
+.rite-breath-cycles i.is-current { animation: livePulse 2.2s ease-in-out infinite; }
+.rite-card.is-done .rite-breathe-rings i { opacity: .38; }
+
+/* ---------- 递光 ---------- */
+.rite-send { position: absolute; inset: 0; }
+.rite-send-svg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.rite-send-arc { fill: none; stroke: rgba(255, 255, 255, .15); stroke-width: 1.1; stroke-dasharray: 2 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.rite-send-arc--low { stroke: rgba(255, 255, 255, .06); }
+.rite-twin {
+  position: absolute;
+  top: 57%;
+  width: 118px;
+  height: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform .32s var(--ease), box-shadow .5s, border-color .5s, background .5s, color .5s;
+}
+.rite-twin strong { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; line-height: 1.3; letter-spacing: .06em; }
+.rite-twin small { color: var(--dim); font-size: .59rem; letter-spacing: .11em; }
+.rite-twin-star { color: var(--na); font-size: .82rem; line-height: 1; text-shadow: 0 0 12px var(--na); }
+.rite-twin--you {
+  left: 22%;
+  z-index: 3;
+  border: 1px solid color-mix(in srgb, var(--na) 46%, transparent);
+  background: radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--na) 34%, #2d2542) 0%, #171220 58%, #0a0812 100%);
+  color: #fff2dd;
+  cursor: pointer;
+  box-shadow: 0 0 0 11px color-mix(in srgb, var(--na) 4%, transparent), 0 0 42px color-mix(in srgb, var(--na) 26%, transparent), inset 0 0 28px rgba(0, 0, 0, .5);
+  -webkit-tap-highlight-color: transparent;
+}
+.rite-twin--you small { color: var(--gold-soft); }
+.rite-twin--you:hover, .rite-twin--you:focus-visible { transform: translate(-50%, -50%) scale(1.055); border-color: color-mix(in srgb, var(--na) 78%, #fff); outline: none; box-shadow: 0 0 0 12px color-mix(in srgb, var(--na) 5%, transparent), 0 0 60px color-mix(in srgb, var(--na) 42%, transparent), inset 0 0 28px rgba(0, 0, 0, .46); }
+.rite-twin--you:active { transform: translate(-50%, -50%) scale(.97); }
+.rite-twin--you:focus-visible { outline: 2px solid var(--gold-soft); outline-offset: 4px; }
+.rite-twin--other {
+  left: 78%;
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: radial-gradient(circle at 38% 32%, #252033 0%, #12101c 60%, #090811 100%);
+  color: var(--muted);
+  box-shadow: inset 0 0 26px rgba(0, 0, 0, .5);
+  pointer-events: none;
+}
+.rite-twin--other .rite-twin-star { color: var(--dim); text-shadow: none; }
+.rite-twin--other.is-received {
+  border-color: color-mix(in srgb, var(--na) 76%, #fff);
+  background: radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--na) 46%, #fff) 0%, color-mix(in srgb, var(--na) 30%, #2a213c) 46%, #15111f 100%);
+  color: #fff4e1;
+  box-shadow: 0 0 0 12px color-mix(in srgb, var(--na) 6%, transparent), 0 0 64px color-mix(in srgb, var(--na) 48%, transparent), inset 0 0 26px rgba(0, 0, 0, .32);
+}
+.rite-twin--other.is-received .rite-twin-star { color: #fff7e8; text-shadow: 0 0 14px var(--na); }
+.rite-twin--other.is-received small { color: var(--gold-soft); }
+.rite-send-dots { position: absolute; left: 50%; bottom: 47px; z-index: 5; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; }
+.rite-send-dots i { width: 6px; height: 6px; border: 1px solid color-mix(in srgb, var(--na) 46%, transparent); border-radius: 50%; transition: background .35s, box-shadow .35s; }
+.rite-send-dots i.is-lit { background: var(--na); border-color: var(--na); box-shadow: 0 0 12px var(--na); }
+.rite-send-dots i.is-current { animation: livePulse 2.2s ease-in-out infinite; }
+.rite-send-pulse {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  width: 15px;
+  height: 15px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf6 0%, var(--na) 52%, transparent 74%);
+  box-shadow: 0 0 22px 5px color-mix(in srgb, var(--na) 64%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+  will-change: transform;
+}
+.rite-card.is-done .rite-twin--other.is-received { box-shadow: 0 0 0 12px color-mix(in srgb, var(--na) 6%, transparent), 0 0 74px color-mix(in srgb, var(--na) 52%, transparent), inset 0 0 26px rgba(0, 0, 0, .3); }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1020px) {
+  .rite-card { grid-template-columns: 1fr; gap: 24px; padding: 27px 24px; }
+  .rite-instrument { min-height: 400px; }
+  .rite-title { font-size: clamp(2rem, 6vw, 2.6rem); }
+  .rite-hold { width: min(278px, 64%); }
+  .rite-twin { width: 108px; height: 108px; top: 56%; }
+}
+@media (max-width: 640px) {
+  .rite-card { padding: 20px 15px 18px; gap: 20px; border-radius: 21px; margin-top: 14px; }
+  .rite-card::after { right: 18px; top: 18px; width: 44px; height: 44px; }
+  .rite-eyebrow-row { margin-bottom: 6px; }
+  .rite-eyebrow-row .eyebrow { font-size: .53rem; letter-spacing: .1em; }
+  .rite-oil-tag { font-size: .56rem; padding: 3px 8px; }
+  .rite-title { font-size: 2.05rem; margin-bottom: 7px; }
+  .rite-lead { font-size: .97rem; line-height: 1.9; margin-bottom: 12px; }
+  .rite-steps { gap: 5px; }
+  .rite-steps li { font-size: .76rem; line-height: 1.7; gap: 8px; }
+  .rite-steps li > span { width: 20px; height: 20px; font-size: .58rem; }
+  .rite-readout { margin-top: 12px; padding-top: 11px; gap: 8px; }
+  .rite-status { font-size: .89rem; }
+  .rite-count { font-size: .61rem; }
+  .rite-outcome { padding: 12px 11px 11px; gap: 8px 10px; border-radius: 15px; }
+  .rite-outcome-mark { width: 27px; height: 27px; font-size: .66rem; }
+  .rite-outcome-copy h3 { font-size: 1rem; }
+  .rite-outcome-copy p { font-size: .88rem; line-height: 1.8; }
+  .rite-outcome-actions { gap: 4px 6px; }
+  .rite-oil-badge { font-size: .6rem; padding: 4px 9px; }
+  .rite-outcome-actions .btn { padding: .42em .8em; font-size: .69rem; }
+  .rite-instrument { min-height: 356px; border-radius: 18px; }
+  .rite-instrument::after { inset: 8px; border-radius: 12px; }
+  .rite-instrument-hint { bottom: 12px; font-size: .56rem; letter-spacing: .08em; }
+  .rite-central { width: 132px; height: 132px; }
+  .rite-central-glyph { font-size: 2.8rem; }
+  .rite-flame { width: 34px; height: 46px; bottom: 10px; }
+  .rite-collect-ring { width: 80%; }
+  .rite-mote { width: 36px; height: 36px; font-size: .66rem; }
+  .rite-hold { width: min(258px, 70%); }
+  .rite-hold-glyph { font-size: 3.2rem; }
+  .rite-trace-node { width: 39px; height: 39px; font-size: .61rem; }
+  .rite-trace-caption { left: 16px; top: 15px; font-size: .52rem; letter-spacing: .1em; }
+  .rite-breathe-rings { width: 268px; height: 268px; }
+  .rite-breath-orb { width: 180px; height: 180px; }
+  .rite-breath-word { font-size: 3.4rem; }
+  .rite-breath-sub { font-size: .57rem; }
+  .rite-breath-cycles { bottom: 41px; }
+  .rite-send-dots { bottom: 41px; }
+  .rite-twin { width: 94px; height: 94px; top: 55%; }
+  .rite-twin strong { font-size: 1.28rem; }
+  .rite-twin small { font-size: .52rem; letter-spacing: .07em; }
+  .rite-twin--you { left: 23%; }
+  .rite-twin--other { left: 77%; }
+  .rite-send-pulse { width: 13px; height: 13px; margin: -6px 0 0 -6px; }
+}
+@media (max-width: 370px) {
+  .rite-card { padding: 17px 12px 15px; }
+  .rite-instrument { min-height: 336px; }
+  .rite-twin { width: 86px; height: 86px; }
+  .rite-hold { width: 236px; }
+  .rite-breath-orb { width: 166px; height: 166px; }
+  .rite-breathe-rings { width: 244px; height: 244px; }
+  .rite-mote { width: 33px; height: 33px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rite-mote, .rite-flame, .rite-trace-node.is-current, .rite-hold.is-armed .rite-hold-core,
+  .rite-hold.is-armed .rite-hold-ring, .rite-hold.is-armed .rite-hold-glyph,
+  .rite-outcome-mark, .rite-breath-cycles i.is-current, .rite-send-dots i.is-current { animation: none !important; }
+  .rite-status.is-pulse, .rite-outcome { animation: none !important; }
+  .rite-trace-glow, .rite-wipe-mist, .rite-central, .rite-meter i { transition-duration: .01ms !important; }
+}

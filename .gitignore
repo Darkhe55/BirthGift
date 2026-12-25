@@ -1,0 +1,23 @@
+# 测试与生成过程的临时产物（仓库内保留已审阅的 exports/preview、示例导出、精选图与 zip）
+exports/downloads/
+exports/flow/
+exports/mobile/
+exports/rite/
+exports/refine/
+exports/_ziptest/
+exports/*.log
+exports/_*.png
+exports/test-*.png
+
+# 依赖与缓存
+node_modules/
+__pycache__/
+*.pyc
+
+# 编辑器 / 系统杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,322 @@
+{
+  "format": "nocturne-coronation-backup",
+  "version": 1,
+  "exportedAt": "2026-12-17T20:23:58.222Z",
+  "state": {
+    "version": 1,
+    "profile": {
+      "configured": true,
+      "name": "星河",
+      "birthDate": "1998-12-17",
+      "dedicatedBy": "爱你的人",
+      "createdAt": "2026-12-17T20:22:09.669Z",
+      "updatedAt": "2026-12-17T20:22:09.669Z"
+    },
+    "settings": {
+      "sound": true,
+      "volume": 0.35,
+      "deepMode": true,
+      "reducedMotion": false
+    },
+    "progress": {
+      "1": {
+        "visited": true,
+        "completed": true,
+        "completedAt": "2026-12-17T20:22:26.801Z",
+        "startedAt": "2026-12-17T20:22:14.495Z"
+      },
+      "2": {
+        "visited": true,
+        "completed": true,
+        "completedAt": "2026-12-17T20:22:34.343Z",
+        "startedAt": "2026-12-17T20:22:30.217Z"
+      },
+      "3": {
+        "visited": true,
+        "completed": true,
+        "completedAt": "2026-12-17T20:22:38.818Z",
+        "startedAt": "2026-12-17T20:22:35.051Z"
+      },
+      "4": {
+        "visited": true,
+        "completed": true,
+        "completedAt": "2026-12-17T20:22:49.090Z",
+        "startedAt": "2026-12-17T20:22:39.526Z"
+      },
+      "5": {
+        "visited": true,
+        "completed": true,
+        "completedAt": "2026-12-17T20:22:57.570Z",
+        "startedAt": "2026-12-17T20:22:49.794Z"
+      },
+      "6": {
+        "visited": true,
+        "completed": true,
+        "completedAt": "2026-12-17T20:23:03.114Z",
+        "startedAt": "2026-12-17T20:22:58.277Z"
+      },
+      "7": {
+        "visited": true,
+        "completed": true,
+        "completedAt": "2026-12-17T20:23:07.487Z",
+        "startedAt": "2026-12-17T20:23:03.811Z"
+      },
+      "8": {
+        "visited": true,
+        "completed": true,
+        "completedAt": "2026-12-17T20:23:13.254Z",
+        "startedAt": "2026-12-17T20:23:08.186Z"
+      },
+      "9": {
+        "visited": true,
+        "completed": true,
+        "completedAt": "2026-12-17T20:23:23.523Z",
+        "startedAt": "2026-12-17T20:23:13.964Z"
+      },
+      "10": {
+        "visited": true,
+        "completed": true,
+        "completedAt": "2026-12-17T20:23:37.403Z",
+        "startedAt": "2026-12-17T20:23:24.221Z"
+      }
+    },
+    "journals": {
+      "1:j1": "我在此刻，愿意存在。"
+    },
+    "relics": {
+      "1": {
+        "lightPct": 0,
+        "updatedAt": "2026-12-17T20:22:21.652Z",
+        "rite": {
+          "done": true,
+          "at": "2026-12-17T20:22:25.786Z",
+          "oil": 1
+        }
+      },
+      "2": {
+        "memories": [
+          {
+            "id": "m-mxs0a4afua7g",
+            "year": 2014,
+            "title": "第一次看见海",
+            "text": "风把盐味吹到脸上，我忽然觉得世界很大，而我可以慢慢长大。",
+            "createdAt": "2026-12-17T20:22:32.247Z"
+          }
+        ]
+      },
+      "3": {
+        "answers": [
+          "a",
+          "a",
+          "a"
+        ],
+        "title": "溯光的 · 归源的 · 自明者",
+        "poem": [
+          "我以「星河」之名，站在众镜之间。",
+          "我不再追问哪一面才是真的——",
+          "每一道裂痕，都替我接住了不同的月光。",
+          "我是溯光的自明者，",
+          "是问题本身，也是正在回答的自己。"
+        ],
+        "completedAt": "2026-12-17T20:22:37.274Z"
+      },
+      "4": {
+        "ambers": [
+          {
+            "id": "a-mxs0aaoscg7",
+            "title": "晒过太阳的棉布",
+            "text": "午后三点的光落在床边，空气里有一种被好好爱过的味道。",
+            "hue": "rose",
+            "createdAt": "2026-12-17T20:22:40.540Z"
+          }
+        ],
+        "matchBest": {
+          "moves": 8,
+          "timeSec": 6,
+          "at": "2026-12-17T20:22:47.271Z"
+        }
+      },
+      "5": {
+        "doors": {
+          "yesterday": {
+            "tag": "入",
+            "label": "走进门里，改写那一天",
+            "choiceIndex": 0,
+            "at": "2026-12-17T20:22:51.038Z"
+          },
+          "bliss": {
+            "tag": "坐",
+            "label": "坐在门槛上，分辨两种痛",
+            "choiceIndex": 1,
+            "at": "2026-12-17T20:22:51.728Z"
+          },
+          "beloved": {
+            "tag": "行",
+            "label": "背对掌声，走向安静的小路",
+            "choiceIndex": 2,
+            "at": "2026-12-17T20:22:52.425Z"
+          },
+          "omniscience": {
+            "tag": "入",
+            "label": "翻开全书，读完所有答案",
+            "choiceIndex": 0,
+            "at": "2026-12-17T20:22:53.124Z"
+          },
+          "reunion": {
+            "tag": "坐",
+            "label": "坐在门边，只共享一段黄昏",
+            "choiceIndex": 1,
+            "at": "2026-12-17T20:22:53.805Z"
+          },
+          "eternity": {
+            "tag": "行",
+            "label": "转身，让黄昏继续流动",
+            "choiceIndex": 2,
+            "at": "2026-12-17T20:22:54.477Z"
+          },
+          "nameless": {
+            "tag": "入",
+            "label": "走进门里，试遍所有人生",
+            "choiceIndex": 0,
+            "at": "2026-12-17T20:22:55.154Z"
+          }
+        },
+        "completedAt": "2026-12-17T20:22:55.155Z"
+      },
+      "6": {
+        "breathMinutes": 0,
+        "sessions": 0,
+        "lastKind": "sea",
+        "lastSessionAt": null
+      },
+      "7": {
+        "dreams": {
+          "mirror+moon+whale": {
+            "key": "mirror+moon+whale",
+            "items": [
+              "mirror",
+              "moon",
+              "whale"
+            ],
+            "title": "月下镜鲸",
+            "lines": [
+              "鲸从镜子的背面游过，",
+              "月亮便有了一次潮汐。",
+              "你问它为何如此安静，",
+              "它说：深海从不需要被听见才存在。"
+            ],
+            "note": "月亮、镜子与鲸共同指向一种不喧哗的深处。你不需要向世界证明你的深度；你只需要允许自己偶尔沉入那片没有观众的海。",
+            "curated": true,
+            "at": "2026-12-17T20:23:05.079Z"
+          },
+          "clock+rain+whale": {
+            "key": "clock+rain+whale",
+            "items": [
+              "rain",
+              "whale",
+              "clock"
+            ],
+            "title": "《雨与钟的花园》",
+            "lines": [
+              "雨把城市的棱角，洗成一片可以倒映星空的湖。",
+              "鲸在无人听见的地方，唱完一整片海。",
+              "钟在雨与鲸之间醒来，",
+              "你以为是梦，其实是梦认出了你。"
+            ],
+            "note": "当「洗去旧尘的温柔」遇见「容纳孤独的深海」，钟便不再是它自己。这组意象没有唯一答案——留意最让你心里一动的那一句，那往往不是解释，而是邀请。",
+            "curated": false,
+            "at": "2026-12-17T20:23:06.826Z"
+          }
+        }
+      },
+      "8": {
+        "dance": null,
+        "letters": [
+          {
+            "id": "l-mxs0azm6ke4",
+            "to": "妈妈",
+            "text": "谢谢你把我带到这个世界。我会好好长大，也会好好爱你。",
+            "at": "2026-12-17T20:23:12.846Z"
+          }
+        ]
+      },
+      "9": {
+        "releasedCount": 1,
+        "savedAt": "2026-12-17T20:23:23.029Z"
+      },
+      "10": {
+        "crowned": true,
+        "crownedAt": "2026-12-17T20:23:29.085Z",
+        "wishes": [
+          {
+            "id": "w-mxs0bdffi6y",
+            "text": "愿我此后的每一步，都更靠近自己。",
+            "at": "2026-12-17T20:23:30.747Z"
+          }
+        ],
+        "songPlayed": false,
+        "certificateAt": "2026-12-17T20:23:36.387Z",
+        "futureLetters": [
+          {
+            "id": "f-mxs0be0xjm5",
+            "text": "亲爱的明年的我：今晚我决定，不再把自己活成别人的答案。",
+            "at": "2026-12-17T20:23:31.521Z"
+          }
+        ]
+      }
+    },
+    "free": {
+      "notes": [
+        {
+          "id": "note-mxs0bm04gs1",
+          "kind": "oracle",
+          "title": "桥与深渊",
+          "lines": [
+            "深渊并不要求你一跃而过，",
+            "它只是安静地横在那里。",
+            "你低头找桥时，",
+            "忘了自己也可以一块木板、一块木板地，",
+            "把路铺过去。"
+          ],
+          "note": "把庞大的恐惧拆成今天能完成的一件小事。行动会改变你看深渊的角度。",
+          "kicker": "关于勇气 · 今日签",
+          "at": "2026-12-17T20:23:41.860Z"
+        },
+        {
+          "id": "note-mxs0bmrdq4k",
+          "kind": "weave",
+          "title": "夜风织成的一页",
+          "lines": [
+            "当12月的风经过窗台，星河，有一封信落在了你这里。",
+            "世界并不总是温柔，但你仍可以选择不把自己交还给荒凉。",
+            "你把灯举高一点，脚下没有变，可远处的海忽然有了岸。",
+            "愿今夜之后，你仍愿意对生活说：再来一次，我也愿意。"
+          ],
+          "note": "这是夜风用你名字里的音节，从星屑中随手织成的一页。它不预测未来，只陪你在此刻停一停。",
+          "kicker": "自由星域 · 夜风织诗 · 第 1 首",
+          "at": "2026-12-17T20:23:42.841Z"
+        }
+      ],
+      "weaveCount": 1,
+      "radioRead": [
+        "r03"
+      ],
+      "radioLast": "r03",
+      "oracleDraws": 0,
+      "keptQuotes": [
+        {
+          "id": "qmxs09s5wk1",
+          "text": "在所有关于宇宙的学问里，有一个问题始终像个孩子，站在门口",
+          "nightId": 1,
+          "nightTitle": "太初之光",
+          "tower": "明曦楼",
+          "source": "卷一 · 一个孩子气的追问",
+          "at": "2026-12-17T20:22:16.532Z"
+        }
+      ]
+    },
+    "activeTimeSec": 105,
+    "visits": 1,
+    "lastVisit": "2026-12-17T20:22:08.200Z"
+  }
+}
